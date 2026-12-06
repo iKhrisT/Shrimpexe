@@ -20,6 +20,19 @@ INITIAL_EXTENSIONS = (
 @bot.event
 async def on_ready():
     print(f"Conectado como {bot.user} (ID: {bot.user.id})")
+
+    activity = discord.Streaming(
+        name="TV-Community",
+        url="https://www.twitch.tv/tu_canal"
+    )
+
+    await bot.change_presence(
+        status=discord.Status.online,
+        activity=activity
+    )
+
+    print("Estado de streaming configurado.")
+
     try:
         synced = await bot.tree.sync()
         print(f"Comandos slash sincronizados: {len(synced)}")
